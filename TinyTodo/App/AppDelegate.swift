@@ -80,6 +80,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private(set) var environment: AppEnvironment?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // The launch AppleEvent is only readable during this call; remember where we came from.
+        LaunchContext.capture()
+
         // UI tests need a regular activation policy so the accessibility tree exposes the panel.
         NSApp.setActivationPolicy(AppInfo.isRunningUITests ? .regular : .accessory)
         NSApp.mainMenu = MainMenuBuilder.build(target: self)

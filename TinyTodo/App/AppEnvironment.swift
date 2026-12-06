@@ -89,7 +89,11 @@ final class AppEnvironment {
             }
         })
 
-        panelController.show(tab: .todo, focusInput: true)
+        // A login-item launch only needs the menu-bar icon. Opening the panel here would
+        // steal focus (and a window) every time the user logs in; a manual launch still shows it.
+        if !LaunchContext.launchedAtLogin {
+            panelController.show(tab: .todo, focusInput: true)
+        }
 
         if settings.autoCheckForUpdates, !AppInfo.isRunningUITests, !AppInfo.isRunningUnitTests {
             Task { [weak self] in

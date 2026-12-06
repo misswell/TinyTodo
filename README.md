@@ -2,7 +2,7 @@
 
 > A tiny todo, always within reach. 记录，不应该成为负担。
 
-原生 macOS 常驻待办小窗口：打开电脑就能看到、随手记一条、点一下勾掉，完成历史永久保留。
+原生 macOS 常驻待办小窗口：登录时安静驻留菜单栏，随手记一条、点一下勾掉，完成历史永久保留。
 **完全本地运行**，不联网、不账号、不上传任何数据。
 
 ![TinyTodo 面板](docs/screenshots/panel.png)
@@ -15,7 +15,7 @@
 
 TinyTodo 不是 Things 3 / Todoist 那种任务管理器，而是一个随时可见的小窗口：
 
-- 打开电脑就能看到待办。
+- 登录自动启动时只在菜单栏出现图标，不弹窗、不抢焦点；点图标或 `⌥⇧T` 立刻呼出待办。
 - 添加任务只需一次输入、一次回车。
 - 完成任务只需点击一次。
 - 已完成任务进入历史记录，永久保留；今天完成的仍留在待办列表里，方便回看。
@@ -40,6 +40,7 @@ TinyTodo 不是 Things 3 / Todoist 那种任务管理器，而是一个随时可
 | iCloud 存储 | 设置 › 数据 › 使用 iCloud Drive…：SQLite 单文件放在所选文件夹，由 iCloud 同步到其他 Mac；切换时可选保留哪边数据并重启 |
 | 菜单栏计数 | 状态栏图标显示**剩余待办数**（1.2.1 起；1.1.0 及更早显示今日完成数），菜单中同时列出待办与今日完成 |
 | 全局快捷键 | 默认 `⌥⇧T`，Carbon 注册，不需要辅助功能权限；可在设置中修改并检测冲突 |
+| 开机启动 | `SMAppService.mainApp`；登录时静默驻留菜单栏（只出现图标，不弹面板），手动打开仍显示面板 |
 | 设置 | 外观（跟随系统/浅色/深色）、窗口透明度、置顶、跨桌面、菜单栏计数、开机启动、快捷键、数据库位置/版本/大小、重置窗口位置 |
 
 ### 快捷键
@@ -171,7 +172,8 @@ bash scripts/notarize.sh
 
 TinyTodo is a native macOS menu-bar todo panel that stays on screen. It is deliberately small:
 
-- see your todos the moment you log in,
+- at login it stays quietly in the menu bar (icon only, no panel); click the icon or press `⌥⇧T`
+  to bring the todos up,
 - capture one with a single line and Return,
 - complete it with a single click,
 - keep every completed item in permanent history,
@@ -205,7 +207,8 @@ No accounts, no network, no cloud. Everything lives in a local SQLite database.
   verifies the DMG's SHA-256 digest, bundle id/version, Developer ID team, designated requirement
   and notarization, then swaps the `/Applications` bundle via a helper and relaunches.
 - **Settings**: appearance, panel opacity, always-on-top, Spaces, menu bar count, launch at login
-  (`SMAppService`), hotkeys, database info, reset window position.
+  (`SMAppService`; a login launch only adds the menu-bar icon, while opening the app yourself still
+  shows the panel), hotkeys, database info, reset window position.
 
 ### Architecture
 

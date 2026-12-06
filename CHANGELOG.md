@@ -4,6 +4,19 @@ All notable changes to TinyTodo are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/).
 
+## [1.4.2] — 2026-12-06
+
+### Changed
+
+- Launching at login now stays out of the way: the app only adds its menu-bar icon, and the todo
+  panel appears when you click the icon, press `⌥⇧T`, or open the app yourself. Launching from
+  Finder, the Dock or `open` still shows the panel as before. The launch source is read from the
+  `kAELaunchedAsLogInItem` flag on the open-application AppleEvent during
+  `applicationDidFinishLaunching` (with unit coverage for the parsing, including reopen events).
+- 143 unit/integration tests pass. macOS 1.4.2 (build 14); iOS 1.1.1 (build 3).
+- Notarization for 1.4.2: app `1cf5a36c-eec4-4170-9e39-16a0f6902851` and DMG
+  `a836cf49-9e64-4dcc-bb75-9c9e643fb7f7` Accepted; DMG SHA-256 `4b98351c…`.
+
 ## [1.4.1] — 2026-11-27
 
 ### Fixed
